@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Veyra — Personal Finance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-symbol">v.</span><span>veyra<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span> Overview <span class="nav-indicator"></span></a>
+        <a class="nav-link" href="#transactions"><span class="nav-icon">↔</span> Transactions</a>
+        <a class="nav-link" href="#insights"><span class="nav-icon">◒</span> Insights</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="side-tip">
+        <div class="tip-orb">✦</div>
+        <p class="tip-title">A little clarity goes a long way.</p>
+        <p class="tip-copy">Small money habits build lasting freedom.</p>
+      </div>
+      <div class="profile">
+        <div class="avatar">Y</div><div class="profile-info"><strong>Your workspace</strong><span>Personal account</span></div><span class="profile-more">•••</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions">
+          <span class="live-status"><i></i> YOUR FINANCES, IN SYNC</span>
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span id="themeIcon">☾</span></button>
+        </div>
+      </header>
+
+      <section class="hero" id="overview">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR FINANCIAL OVERVIEW</div>
+          <h1>Make room for<br><em>what matters.</em></h1>
+          <p class="hero-copy">A clearer picture of your money starts here. Track your flow, build better habits, and stay in control.</p>
+        </div>
+        <div class="hero-date"><span class="date-icon">◷</span><span id="todayLabel">Today</span></div>
+        <div class="hero-decoration"><div class="deco-ring ring-a"></div><div class="deco-ring ring-b"></div><div class="deco-core">v.</div></div>
+      </section>
+
+      <section class="metrics" aria-label="Financial summary">
+        <article class="metric-card metric-balance">
+          <div class="metric-head"><span>NET BALANCE</span><span class="metric-icon">◈</span></div>
+          <div class="metric-value" id="currentBalance">Rs 0.00</div>
+          <div class="metric-foot"><span class="balance-dot"></span> Your available balance</div>
+          <div class="balance-spark" aria-hidden="true"><svg viewBox="0 0 260 58"><path d="M0 43 C20 38 23 18 45 26 S75 49 95 31 126 39 145 19 176 32 196 12 225 25 260 2" /></svg></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-head"><span>TOTAL INCOME</span><span class="metric-icon income-icon">↗</span></div>
+          <div class="metric-value" id="totalIncome">Rs 0.00</div>
+          <div class="metric-foot"><span class="mini-pill positive">IN</span> Money received</div>
+          <div class="metric-accent income-accent"></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-head"><span>TOTAL EXPENSES</span><span class="metric-icon expense-icon">↘</span></div>
+          <div class="metric-value" id="totalExpense">Rs 0.00</div>
+          <div class="metric-foot"><span class="mini-pill negative">OUT</span> Money spent</div>
+          <div class="metric-accent expense-accent"></div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <section class="surface add-panel">
+          <div class="section-heading"><div><div class="eyebrow">TAKE CONTROL</div><h2 id="formHeading">Add a transaction</h2></div><span class="section-symbol">＋</span></div>
+          <form id="entryForm">
+            <label for="title">TRANSACTION NAME</label>
+            <input id="title" name="title" type="text" placeholder="e.g. Freelance project" maxlength="60" required>
+            <div class="form-grid">
+              <div><label for="amount">AMOUNT (PKR)</label><div class="amount-wrap"><span>Rs</span><input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div>
+              <div><label for="type">TRANSACTION TYPE</label><select id="type" name="type"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+              <div><label for="category">CATEGORY</label><select id="category" name="category"><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Education</option><option>Salary</option><option>Entertainment</option><option>Other</option></select></div>
+              <div><label for="date">DATE</label><input id="date" name="date" type="date" required></div>
+            </div>
+            <div class="form-bottom"><p id="formMessage" role="status"></p><div class="form-buttons"><button class="btn-quiet hidden" id="cancelEdit" type="button">Cancel</button><button class="btn-primary" id="submitButton" type="submit"><span>＋</span> Add transaction</button></div></div>
+          </form>
+        </section>
+
+        <section class="surface insights-panel" id="insights">
+          <div class="section-heading"><div><div class="eyebrow">SPENDING HABITS</div><h2>Where it goes</h2></div><span class="section-symbol">◉</span></div>
+          <div class="insights-body">
+            <div class="donut-wrap"><div class="donut" id="donut"><div class="donut-center"><strong id="donutTotal">Rs 0</strong><span>TOTAL SPENT</span></div></div></div>
+            <div class="legend" id="chartLegend"></div>
+          </div>
+          <div class="insight-note"><span>✦</span><p id="insightText">Your spending insights will appear here once you add expenses.</p></div>
+        </section>
+      </section>
+
+      <section class="surface transactions-panel" id="transactions">
+        <div class="transactions-top">
+          <div><div class="eyebrow">RECENT ACTIVITY</div><h2>Your transactions <span id="entryCount">0</span></h2></div>
+          <button class="export-button" id="exportButton" type="button">↓ <span>Export CSV</span></button>
+        </div>
+        <div class="toolbar">
+          <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search transactions..." aria-label="Search transactions"></div>
+          <div class="filter-controls">
+            <select id="categoryFilter" aria-label="Filter category"><option value="all">All categories</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Education</option><option>Salary</option><option>Entertainment</option><option>Other</option></select>
+            <select id="typeFilter" aria-label="Filter type"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option></select>
+          </div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th class="right">AMOUNT</th><th></th></tr></thead><tbody id="entriesBody"></tbody></table></div>
+        <div class="empty-state" id="emptyState"><div class="empty-art">↗</div><h3>Nothing to see just yet</h3><p>Your next money move starts with adding a transaction above.</p></div>
+        <div class="table-footer"><span>Showing <strong id="showingCount">0</strong> transactions</span><span>Stored securely in this browser <i class="lock-icon">▣</i></span></div>
+      </section>
+      <footer><span>VEYRA <b>·</b> PERSONAL FINANCE</span><span>Designed for clarity. Built for everyday life.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
